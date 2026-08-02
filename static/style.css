@@ -1,0 +1,237 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#4F46E5,#7C3AED,#06B6D4);
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.container{
+
+    width:100%;
+
+    max-width:800px;
+
+}
+
+h1{
+
+    color:white;
+
+    text-align:center;
+
+    font-size:42px;
+
+    margin-bottom:10px;
+
+}
+
+.subtitle{
+
+    color:white;
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    font-size:18px;
+
+}
+
+.card{
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(14px);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+
+}
+
+label{
+
+    color:white;
+
+    font-weight:600;
+
+    display:block;
+
+    margin-bottom:10px;
+
+    margin-top:18px;
+
+}
+
+textarea{
+
+    width:100%;
+
+    min-height:150px;
+
+    border:none;
+
+    outline:none;
+
+    resize:vertical;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    font-size:16px;
+
+}
+
+select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    margin-bottom:25px;
+
+}
+
+button{
+
+    width:100%;
+
+    background:#ffffff;
+
+    color:#4F46E5;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    background:#f3f3f3;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+.result-card{
+
+    background:white;
+
+    margin-top:25px;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.result-card h2{
+
+    color:#4F46E5;
+
+    margin-bottom:15px;
+
+}
+
+#output{
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#333;
+
+    min-height:60px;
+
+    word-wrap:break-word;
+
+}
+
+audio{
+
+    width:100%;
+
+    margin-top:25px;
+
+}
+
+textarea:focus,
+select:focus{
+
+    box-shadow:0 0 10px rgba(255,255,255,.8);
+
+}
+
+@media(max-width:768px){
+
+    body{
+
+        padding:20px;
+
+    }
+
+    h1{
+
+        font-size:32px;
+
+    }
+
+    .card,
+    .result-card{
+
+        padding:20px;
+
+    }
+
+    button{
+
+        font-size:16px;
+
+    }
+
+}

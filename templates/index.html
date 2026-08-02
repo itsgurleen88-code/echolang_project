@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoLang - Text to Speech Translator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌍 EchoLang</h1>
+        <p class="subtitle">
+            Turn English Text into Speech Across Multiple Languages
+        </p>
+
+        <div class="card">
+
+            <label>Enter English Text</label>
+
+            <textarea
+                id="text"
+                placeholder="Type your English sentence here..."></textarea>
+
+            <label>Select Language</label>
+
+            <select id="language">
+
+                <option value="hi">Hindi 🇮🇳</option>
+
+                <option value="es">Spanish 🇪🇸</option>
+
+                <option value="fr">French 🇫🇷</option>
+
+                <option value="de">German 🇩🇪</option>
+
+            </select>
+
+            <button onclick="translateText()">
+
+                Translate & Speak
+
+            </button>
+
+        </div>
+
+        <div class="result-card">
+
+            <h2>Translated Text</h2>
+
+            <p id="output">
+                Your translated text will appear here...
+            </p>
+
+            <audio
+                id="audioPlayer"
+                controls
+                style="display:none;">
+            </audio>
+
+        </div>
+
+    </div>
+
+<script>
+
+async function translateText(){
+
+    const text = document.getElementById("text").value;
+
+    const lang = document.getElementById("language").value;
+
+    if(text.trim()===""){
+
+        alert("Please enter some English text.");
+
+        return;
+    }
+
+    document.getElementById("output").innerHTML="Translating...";
+
+    try{
+
+        const response = await fetch("/translate",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                text:text,
+
+                lang:lang
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        if(data.error){
+
+            alert(data.error);
+
+            return;
+        }
+
+        document.getElementById("output").innerHTML=data.translated_text;
+
+        const player=document.getElementById("audioPlayer");
+
+        player.src=data.audio+"?t="+new Date().getTime();
+
+        player.style.display="block";
+
+        player.play();
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+        alert("Something went wrong!");
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
